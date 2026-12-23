@@ -3,8 +3,8 @@
 <style>body{margin:0;background:#0b0d11;color:#cfd3da;font:16px system-ui;display:grid;place-items:center;min-height:100vh;text-align:center}</style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script></head><body><p>Loading…</p><script>
 (async()=>{
- const say=t=>document.querySelector('p').textContent=t,code=/[#&?]k=([A-Za-z0-9_-]{43})(?![A-Za-z0-9_-])/.exec(location.hash)?.[1];
- if(!code)return say('Open this page with the button in your bot.');
+ const say=t=>document.querySelector('p').textContent=t,code=/[#&?](?:k|tgWebAppStartParam)=([A-Za-z0-9_-]{43})(?![A-Za-z0-9_-])/.exec(location.search+location.hash)?.[1]||/^[A-Za-z0-9_-]{43}$/.exec(window.Telegram?.WebApp?.initDataUnsafe?.start_param||'')?.[0];
+ if(!code)return say('Open the library with the button in the channel.');
  try{
  const raw=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
  const answer=await fetch('library.bin',{cache:'no-cache'});if(!answer.ok)throw 0;
@@ -13,6 +13,6 @@
  const code2=[...page.scripts].map(s=>{s.remove();return s.textContent});
  document.head.replaceChildren(...page.head.childNodes);document.body.replaceChildren(...page.body.childNodes);
  for(const text of code2){const s=document.createElement('script');s.textContent=text;document.body.append(s)}
- }catch{say('This did not load. Close it and open it again from your bot.')}
+ }catch{say('This did not load. Close it and open it again.')}
 })()
 </script></body></html>
